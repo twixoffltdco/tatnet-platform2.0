@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ТВ-каналы — Платформа Tatnet</title>
+<meta name="description" content="Каталог телеканалов в прямом эфире на Платформе Tatnet.">
+<link rel="canonical" href="https://platforma.tatnet.app/tv/">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#0b0d12">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ТВ-каналы — Платформа Tatnet">
+<meta property="og:description" content="Каталог телеканалов в прямом эфире на Платформе Tatnet.">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://platforma.tatnet.app/tv/">
+<link rel="stylesheet" href="/css/app.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Платформа Tatnet",
+  "url": "https://platforma.tatnet.app/",
+  "inLanguage": "ru-RU",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://platforma.tatnet.app/?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Tatnet",
+  "url": "https://platforma.tatnet.app/"
+}
+</script>
+</head>
+<body>
+<header class="app"><div class="wrap row">
+  <div class="brand">Платформа <span>Tatnet</span></div>
+  <nav>
+    <a class="" href="/">Каталог</a>
+    <a class="active" href="/tv/">ТВ</a>
+    <a class="" href="/radio/">Радио</a>
+    <a class="" href="/favorites/">Избранное</a>
+  </nav>
+  <input class="search" id="search" type="search" placeholder="Поиск каналов" enterkeyhint="search" aria-label="Поиск">
+</div></header>
+<main class="wrap">
+  <div class="toolbar">
+    <button type="button" class="chip active" data-filter="all">Все</button>
+    <button type="button" class="chip" data-filter="tv">📺 ТВ</button>
+    <button type="button" class="chip" data-filter="radio">📻 Радио</button>
+    <button type="button" class="chip" data-filter="fav">★ Избранное</button>
+    <span style="color:var(--muted);font-size:13px;margin-left:auto">Каналов: <b id="count">0</b></span>
+  </div>
+  <div id="grid" class="grid" aria-live="polite"></div>
+</main>
+<footer class="app wrap">
+  <p>Tatnet Platform 2.0 — прямые эфиры ТВ и интернет-радио. Каталог загружается из API вашего сервера.</p>
+  <p>SEO: Google / Yandex · <a href="/sitemap.xml">sitemap.xml</a> · <a href="/robots.txt">robots.txt</a></p>
+</footer>
+<aside id="player-panel" aria-label="Плеер">
+  <div class="player-head">
+    <b id="player-title">Плеер</b>
+    <button type="button" class="btn gh" id="retry-play">Повтор</button>
+    <button type="button" class="btn gh" id="close-player">✕</button>
+  </div>
+  <video id="player-video" controls playsinline></video>
+  <audio id="player-audio" controls style="display:none;width:100%;padding:8px"></audio>
+  <div id="player-status">Выберите канал</div>
+</aside>
+<script src="/js/config.js"></script>
+<script src="/js/api.js"></script>
+<script src="/js/favorites.js"></script>
+<script src="/js/player.js"></script>
+<script src="/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+server {
+  listen 80;
+  server_name platforma.example.com;
+  root /var/www/tatnet-platform-2.0;
+  index index.html;
+
+  location /st-api/ {
+    proxy_pass https://domtv.blyz.ru/;
+    proxy_ssl_server_name on;
+    proxy_set_header Host domtv.blyz.ru;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header Accept application/json;
+  }
+
+  location /tv/ { try_files $uri $uri/ /tv/index.html; }
+  location /radio/ { try_files $uri $uri/ /radio/index.html; }
+  location / { try_files $uri $uri/ /index.html; }
+}
